@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supermercado</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topo">
+      <div>
+        <h1>Supermercado</h1>
+      </div>
+      <a class="link-swagger" href="/api-docs" target="_blank">Abrir Swagger (/api-docs)</a>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Realizar Compra (POST)</h2>
+        <form id="form-compra">
+          <label for="produto">Produto</label>
+          <select id="produto" name="produtoId" required></select>
+
+          <label for="quantidade">Quantidade</label>
+          <input
+            type="number"
+            id="quantidade"
+            name="quantidade"
+            min="1"
+            value="1"
+            required
+          />
+
+          <p class="resumo" id="resumo-preco">Total: R$ 0,00</p>
+
+          <button type="submit" class="btn-primario">Finalizar Compra</button>
+          <p id="mensagem" class="mensagem" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Produtos em Estoque (GET)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Estoque</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-produtos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card historico">
+      <div class="historico-header">
+        <h2>Compras Realizadas (GET)</h2>
+        <button type="button" id="btn-limpar-compras" class="btn-secundario">
+          Limpar histórico (DELETE)
+        </button>
+      </div>
+      <ul id="lista-compras" class="lista-compras"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
